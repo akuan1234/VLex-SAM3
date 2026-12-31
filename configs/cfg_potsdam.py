@@ -30,6 +30,7 @@ test_dataloader = dict(
     dataset=dict(
         type=dataset_type,
         data_root=data_root,
+        reduce_zero_label=True,
         data_prefix=dict(
             img_path='img_dir/val',
             seg_map_path='ann_dir/val'),

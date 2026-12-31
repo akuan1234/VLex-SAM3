@@ -6,15 +6,16 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 PYTHON_BIN="${PYTHON_BIN:-python}"
 DATA_ROOT_PREFIX="${DATA_ROOT_PREFIX:-$REPO_ROOT/data}"
-MODEL_PATH="${MODEL_PATH:-$REPO_ROOT/checkpoints/InternVL2_5}"
+MODEL_PATH="${MODEL_PATH:-$REPO_ROOT/checkpoints/InternVL3_5-8B}"
 BACKEND="${BACKEND:-internvl}"
 DEVICE="${DEVICE:-cuda}"
 GENERATOR_SCRIPT="${GENERATOR_SCRIPT:-$REPO_ROOT/tools/generate_visual_np_prompt_bank.py}"
 
-SAMPLES_PER_CLASS="${SAMPLES_PER_CLASS:-6}"
+SAMPLES_PER_CLASS="${SAMPLES_PER_CLASS:-8}"
 PHRASES_PER_SAMPLE="${PHRASES_PER_SAMPLE:-6}"
 MIN_PROMPTS="${MIN_PROMPTS:-3}"
 MAX_PROMPTS="${MAX_PROMPTS:-5}"
+SEED="${SEED:-3407}"
 
 usage() {
   cat <<EOF
@@ -26,9 +27,11 @@ Datasets:
 
 Environment overrides:
   DATA_ROOT_PREFIX=/path/to/data
-  MODEL_PATH=/path/to/InternVL2_5
+  MODEL_PATH=/path/to/InternVL3_5-8B
   PYTHON_BIN=python
+  SAMPLES_PER_CLASS=8
   PHRASES_PER_SAMPLE=6
+  SEED=3407
 
 Note:
   The NP generation and selection implementation is not included in this review
@@ -55,6 +58,7 @@ COMMON_ARGS=(
   --min-prompts "$MIN_PROMPTS"
   --max-prompts "$MAX_PROMPTS"
   --device "$DEVICE"
+  --seed "$SEED"
 )
 
 case "$DATASET_KEY" in

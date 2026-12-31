@@ -33,11 +33,12 @@ placed as described in [Weights](../weights/README.md):
 python eval.py configs/cfg_loveda.py
 ```
 
-The released Vaihingen configuration expects integer label masks with raw
-`0` ignored and raw `1..6` representing the six semantic classes. It applies
-`reduce_zero_label=True` during loading to obtain class IDs `0..5`; do not
-apply that conversion a second time. Other datasets use the label settings
-specified in their own configs.
+The Potsdam and Vaihingen evaluation configs expect integer masks with
+`0` for ignored pixels and `1..6` for the six classes. Both configs use
+`reduce_zero_label=True` to map these values to `255` and `0..5`, respectively.
+If your masks already use `255` and `0..5`, pass
+`--cfg-options test_dataloader.dataset.reduce_zero_label=False` to avoid
+converting them twice.
 
 The default lexical expert budget is five prompts per class. Larger banks may
 introduce lower-quality experts, and the class-wise max aggregation can amplify
